@@ -3,18 +3,18 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>OKI TOWN — Minimal Red-Black HUD &amp; Inventory UI Concept</title>
+    <title>OKI TOWN — Tactical Split-Pane HUD &amp; Inventory Concept</title>
     <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <!-- Browser Showcase Controls (automatically hidden inside FiveM) -->
+    <!-- Compact Showcase Bar (Browser Mode Only) -->
     <div id="demo-controls" class="demo-controls hidden">
-        <div class="demo-header">
+        <div class="demo-pill">
             <span class="demo-dot"></span>
-            <span class="demo-label">UI CONCEPT PREVIEW • OKI TOWN</span>
-            <button type="button" id="btn-toggle-inv" class="demo-btn">เปิด/ปิดกระเป๋า (TAB)</button>
-            <button type="button" id="btn-toggle-sliders" class="demo-btn demo-btn-ghost">ทดสอบหลอด HUD</button>
-            <a href="../index.html" class="demo-btn demo-btn-ghost">← กลับหน้า Portfolio</a>
+            <span class="demo-tag">OKI TOWN • UI CONCEPT V2</span>
+            <button type="button" id="btn-toggle-inv" class="demo-btn">กระเป๋า (TAB)</button>
+            <button type="button" id="btn-toggle-sliders" class="demo-btn demo-ghost">ปรับหลอด HUD</button>
+            <a href="../index.html" class="demo-btn demo-ghost">← Portfolio</a>
         </div>
         <div id="demo-sliders" class="demo-sliders hidden">
             <label>HP <input type="range" id="sl-hp" min="0" max="100" value="98" /><span id="val-hp">98</span></label>
@@ -25,259 +25,189 @@
         </div>
     </div>
 
-    <!-- Toast Feedback -->
     <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
     <!-- =========================================================
-         1. PLAYER STATUS HUD (Bottom-Left, Compact & Non-Intrusive)
+         1. TACTICAL SEGMENTED HUD (Bottom-Left — Ultra Clean, No Event Pill)
          ========================================================= -->
     <aside id="hud-root" class="hud-root" aria-label="Player Status HUD">
-        <!-- Event Timer Pill (e.g., รับกระทง) -->
-        <div id="hud-event" class="hud-event">
-            <div class="event-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M12 3c1.8 2.4 2.5 4.2 2.5 5.8a2.5 2.5 0 1 1-5 0C9.5 7.2 10.2 5.4 12 3z"/>
-                    <path d="M5 13c2.5 0 4.2 1.2 7 1.2S16.5 13 19 13l-1.6 5.5a2 2 0 0 1-1.9 1.5h-7a2 2 0 0 1-1.9-1.5L5 13z"/>
+        <div id="hud-blade" class="hud-blade">
+            <!-- Stamina Radial Crest -->
+            <div class="hud-crest" title="Stamina">
+                <svg class="crest-svg" viewBox="0 0 46 46">
+                    <circle class="crest-track" cx="23" cy="23" r="19" />
+                    <circle id="ring-stamina" class="crest-arc" cx="23" cy="23" r="19" />
                 </svg>
+                <span class="crest-kanji" aria-hidden="true">沖</span>
             </div>
-            <span class="event-name" id="hud-event-name">รับกระทง</span>
-            <div class="event-track">
-                <div class="event-fill" id="hud-event-fill" style="width: 38%"></div>
-            </div>
-            <span class="event-time" id="hud-event-time">04:04</span>
-        </div>
 
-        <!-- Core Status Cluster -->
-        <div class="hud-cluster">
-            <!-- Stamina / Status Ring Badge + HP/Armor Bars -->
-            <div class="hud-main-card">
-                <div class="hud-emblem" title="Stamina / Status">
-                    <svg class="ring-svg" viewBox="0 0 48 48">
-                        <circle class="ring-bg" cx="24" cy="24" r="20" />
-                        <circle id="ring-stamina" class="ring-val ring-crimson" cx="24" cy="24" r="20" />
-                    </svg>
-                    <div class="emblem-inner" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                            <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/>
+            <!-- Segmented HP + Sleek Silver Armor -->
+            <div class="hud-vitals">
+                <div class="vital-top">
+                    <div class="vital-label-group">
+                        <span class="vital-tag">HP</span>
+                        <span id="hud-hp-num" class="vital-val">98</span>
+                    </div>
+                    <div class="vital-armor-group">
+                        <span class="armor-tag">SHIELD</span>
+                        <span id="hud-armor-num" class="armor-val">65</span>
+                    </div>
+                </div>
+
+                <!-- 10 Segmented Tactical HP Cells -->
+                <div id="hp-segments" class="hp-segments" aria-hidden="true"></div>
+
+                <!-- Razor Armor Line -->
+                <div class="armor-track">
+                    <div id="hud-armor-fill" class="armor-fill" style="width: 65%"></div>
+                </div>
+            </div>
+
+            <!-- Slim Vertical Food & Drink Capsules -->
+            <div class="hud-capsules">
+                <div id="cap-food" class="capsule" title="ความหิว (Food)">
+                    <div class="cap-meter">
+                        <div id="cap-food-fill" class="cap-fill" style="height: 72%"></div>
+                    </div>
+                    <div class="cap-meta">
+                        <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                            <path d="M4 12h16a8 8 0 0 1-16 0zM9 5l1 5M14 5l-1 5"/>
                         </svg>
+                        <span id="hud-food-num">72</span>
                     </div>
                 </div>
 
-                <div class="hud-bars">
-                    <!-- HP Row -->
-                    <div class="bar-group">
-                        <div class="bar-meta">
-                            <span class="bar-label">HP</span>
-                            <span class="bar-num" id="hud-hp-num">98</span>
-                        </div>
-                        <div class="bar-track bar-track-hp">
-                            <div id="hud-hp-fill" class="bar-fill bar-fill-hp" style="width: 98%"></div>
-                        </div>
+                <div id="cap-drink" class="capsule" title="กระหายน้ำ (Drink)">
+                    <div class="cap-meter">
+                        <div id="cap-drink-fill" class="cap-fill cap-fill-drink" style="height: 40%"></div>
                     </div>
-
-                    <!-- Armor Row -->
-                    <div class="bar-group">
-                        <div class="bar-meta">
-                            <span class="bar-label bar-label-muted">ARMOR</span>
-                            <span class="bar-num bar-num-muted" id="hud-armor-num">65</span>
-                        </div>
-                        <div class="bar-track bar-track-armor">
-                            <div id="hud-armor-fill" class="bar-fill bar-fill-armor" style="width: 65%"></div>
-                        </div>
+                    <div class="cap-meta">
+                        <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                            <path d="M12 3s6 6.4 6 11a6 6 0 1 1-12 0c0-4.6 6-11 6-11z"/>
+                        </svg>
+                        <span id="hud-drink-num">40</span>
                     </div>
                 </div>
-            </div>
-
-            <!-- Hunger Radial Gauge -->
-            <div id="gauge-food" class="hud-gauge" title="ความหิว (Food)">
-                <svg class="ring-svg" viewBox="0 0 54 54">
-                    <circle class="ring-bg" cx="27" cy="27" r="22" />
-                    <circle id="ring-food" class="ring-val ring-crimson" cx="27" cy="27" r="22" />
-                </svg>
-                <span id="hud-food-num" class="gauge-num">72</span>
-                <span class="gauge-badge" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-                        <path d="M4 11h16a8 8 0 0 1-16 0zM9 4l1 5M14 4l-1 5"/>
-                    </svg>
-                </span>
-            </div>
-
-            <!-- Thirst Radial Gauge -->
-            <div id="gauge-drink" class="hud-gauge" title="กระหายน้ำ (Drink)">
-                <svg class="ring-svg" viewBox="0 0 54 54">
-                    <circle class="ring-bg" cx="27" cy="27" r="22" />
-                    <circle id="ring-drink" class="ring-val ring-crimson" cx="27" cy="27" r="22" />
-                </svg>
-                <span id="hud-drink-num" class="gauge-num">40</span>
-                <span class="gauge-badge" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-                        <path d="M12 3s6 6.4 6 11a6 6 0 1 1-12 0c0-4.6 6-11 6-11z"/>
-                    </svg>
-                </span>
             </div>
         </div>
     </aside>
 
     <!-- =========================================================
-         2. INVENTORY MODAL (Centered, Clean, Fast Keyboard/Mouse UX)
+         2. SPLIT-PANE FLOATING INVENTORY (3 Zones + Floating Hotbar)
          ========================================================= -->
     <main id="inv-overlay" class="inv-overlay">
-        <section class="inv-shell" role="dialog" aria-label="OKI TOWN Inventory">
-            <div class="top-accent-line"></div>
+        <div class="inv-stage">
+            <!-- Top Row: 3 Floating Panes -->
+            <div class="inv-workspace">
 
-            <!-- Header -->
-            <header class="inv-header">
-                <div class="inv-brand">
-                    <div class="inv-logo" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M6 8a6 6 0 0 1 12 0v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V8z"/>
-                            <path d="M9 8V6a3 3 0 0 1 6 0v2M9 14h6"/>
-                        </svg>
+                <!-- ZONE A: LEFT VERTICAL NAVIGATION RAIL -->
+                <aside class="rail-pane">
+                    <div class="rail-brand">
+                        <div class="rail-seal">沖</div>
+                        <span class="rail-id" id="player-id-rail">#1434</span>
                     </div>
-                    <div>
-                        <div class="inv-title-row">
-                            <h1>OKI TOWN</h1>
-                            <span class="id-pill">ID <strong id="player-id">1434</strong></span>
+
+                    <nav class="rail-nav" id="inv-tabs" aria-label="หมวดหมู่ไอเทม">
+                        <button type="button" class="rail-btn active" data-cat="all" title="ทั้งหมด">
+                            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                            </svg>
+                            <span>ALL</span>
+                        </button>
+                        <button type="button" class="rail-btn" data-cat="weapon" title="อาวุธ & เกราะ">
+                            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                <path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/>
+                            </svg>
+                            <span>WPN</span>
+                        </button>
+                        <button type="button" class="rail-btn" data-cat="food" title="อาหาร & ยา">
+                            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                <path d="M4 12h16a8 8 0 0 1-16 0zM9 5l1 5M14 5l-1 5"/>
+                            </svg>
+                            <span>FOOD</span>
+                        </button>
+                        <button type="button" class="rail-btn" data-cat="key" title="อุปกรณ์ & การ์ด">
+                            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                <circle cx="7.5" cy="15.5" r="4.5"/><path d="M21 2l-9.6 9.6M15.5 7.5l3 3"/>
+                            </svg>
+                            <span>KEY</span>
+                        </button>
+                        <button type="button" class="rail-btn" data-cat="fashion" title="แฟชั่น & VIP">
+                            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1L12 2z"/>
+                            </svg>
+                            <span>FASH</span>
+                        </button>
+                        <button type="button" class="rail-btn rail-btn-fav" data-cat="fav" title="รายการโปรด">
+                            <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor">
+                                <path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1L12 2z"/>
+                            </svg>
+                            <span>FAV</span>
+                        </button>
+                    </nav>
+
+                    <!-- Compact Open Receiving Toggle -->
+                    <button type="button" id="btn-receiving" class="rail-recv on" title="เปิด/ปิดรับไอเทมจากผู้เล่นอื่น">
+                        <span class="recv-led"></span>
+                        <span>RECV</span>
+                    </button>
+                </aside>
+
+                <!-- ZONE B: CENTER FLOATING ARSENAL GRID -->
+                <section class="grid-pane" aria-label="Inventory Items">
+                    <header class="grid-topbar">
+                        <div class="grid-title-group">
+                            <span class="kicker-tag">OKI TOWN // INVENTORY</span>
+                            <div class="grid-subrow">
+                                <h1 id="active-cat-title">ALL ITEMS</h1>
+                                <span id="slot-counter" class="count-chip">22</span>
+                            </div>
                         </div>
-                        <p class="inv-sub">คลิกขวาหรือคลิกไอเทมเพื่อจัดการ • ลากลงช่อง 1–8 เพื่อตั้งคีย์ลัด</p>
+
+                        <div class="grid-actions">
+                            <!-- Persistent Live Cash Balance Pill -->
+                            <div class="wallet-pill" title="เงินสดติดตัว">
+                                <span class="wallet-label">CASH</span>
+                                <strong id="wallet-cash">$24,000</strong>
+                            </div>
+
+                            <!-- Search -->
+                            <div class="search-box">
+                                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2">
+                                    <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>
+                                </svg>
+                                <input type="text" id="inv-search" placeholder="ค้นหาไอเทม..." autocomplete="off" />
+                            </div>
+
+                            <button type="button" id="btn-close-inv" class="esc-btn" title="ปิด (ESC)">ESC</button>
+                        </div>
+                    </header>
+
+                    <div class="grid-scroll">
+                        <div id="inv-grid" class="inv-grid"></div>
                     </div>
-                </div>
+                </section>
 
-                <!-- Category Filters -->
-                <nav class="inv-tabs" id="inv-tabs" aria-label="หมวดหมู่ไอเทม">
-                    <button type="button" class="inv-tab active" data-cat="all">ALL</button>
-                    <button type="button" class="inv-tab" data-cat="weapon">WEAPON</button>
-                    <button type="button" class="inv-tab" data-cat="food">FOOD</button>
-                    <button type="button" class="inv-tab" data-cat="key">KEY</button>
-                    <button type="button" class="inv-tab" data-cat="fashion">FASHION</button>
-                    <button type="button" class="inv-tab inv-tab-fav" data-cat="fav" title="รายการโปรด">★</button>
-                </nav>
-
-                <!-- Search & Close -->
-                <div class="inv-tools">
-                    <div class="search-wrap">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>
-                        </svg>
-                        <input type="text" id="inv-search" placeholder="ค้นหาไอเทม..." autocomplete="off" />
-                    </div>
-                    <button type="button" id="btn-close-inv" class="close-btn" title="ปิด (ESC)">&times;</button>
-                </div>
-            </header>
-
-            <!-- Main Item Grid -->
-            <div class="inv-grid-wrap">
-                <div id="inv-grid" class="inv-grid"></div>
+                <!-- ZONE C: RIGHT LIVE INSPECTOR & QUICK-ACTION DRAWER -->
+                <aside class="inspector-pane" aria-label="Item Inspector">
+                    <div id="inspector-content" class="inspector-inner"></div>
+                </aside>
             </div>
 
-            <!-- Footer: Hotbar 1-8 + Open Receiving + Page Switcher -->
-            <footer class="inv-footer">
-                <div class="hotbar-head">
-                    <span class="hotbar-title">QUICK SLOTS <span class="muted">(ลากไอเทมมาวาง หรือคลิกขวาเพื่อล้างช่อง)</span></span>
-                    <span id="slot-counter" class="slot-counter">21 ITEMS</span>
+            <!-- Bottom Row: Floating Tactical Hotbar Dock (1–8 + Named Loadouts) -->
+            <section class="hotbar-dock" aria-label="Quick Slots">
+                <div class="dock-meta">
+                    <div class="dock-loadouts" id="hotbar-pages">
+                        <button type="button" class="loadout-btn active" data-page="0">01 COMBAT</button>
+                        <button type="button" class="loadout-btn" data-page="1">02 DAILY</button>
+                        <button type="button" class="loadout-btn" data-page="2">03 WORK</button>
+                    </div>
+                    <span class="dock-hint">ลากไอเทมลงช่อง 1–8 • คลิกเพื่อใช้ • คลิกขวาเพื่อล้างช่อง</span>
                 </div>
-
                 <div id="hotbar-grid" class="hotbar-grid"></div>
-
-                <div class="inv-bottom-bar">
-                    <label class="switch-row">
-                        <input type="checkbox" id="toggle-receiving" checked />
-                        <span class="switch-track"><span class="switch-thumb"></span></span>
-                        <span class="switch-text">
-                            <strong>OPEN RECEIVING</strong>
-                            <small id="receiving-status">เปิดรับไอเทมจากผู้เล่นอื่น</small>
-                        </span>
-                    </label>
-
-                    <div class="hotbar-pages" id="hotbar-pages" title="สลับชุดช่องลัด (Loadout 1–3)">
-                        <span class="page-label" id="page-label">SET 1 / 3</span>
-                        <button type="button" class="page-dot active" data-page="0" aria-label="Hotbar Set 1"></button>
-                        <button type="button" class="page-dot" data-page="1" aria-label="Hotbar Set 2"></button>
-                        <button type="button" class="page-dot" data-page="2" aria-label="Hotbar Set 3"></button>
-                    </div>
-                </div>
-            </footer>
-        </section>
+            </section>
+        </div>
     </main>
-
-    <!-- =========================================================
-         3. FLOATING CONTEXT MENU (ใช้ / มอบ / ทิ้ง / รายการโปรด)
-         ========================================================= -->
-    <div id="context-menu" class="context-menu hidden" role="menu">
-        <div class="ctx-head">
-            <span id="ctx-item-name" class="ctx-name">Item</span>
-            <span id="ctx-item-meta" class="ctx-meta"></span>
-        </div>
-        <button type="button" class="ctx-btn ctx-btn-primary" data-action="use">
-            <span>ใช้งาน (Use)</span>
-            <kbd>DBL</kbd>
-        </button>
-        <button type="button" class="ctx-btn" data-action="give">
-            <span>มอบให้ผู้เล่น (Give)</span>
-        </button>
-        <button type="button" class="ctx-btn ctx-btn-danger" data-action="drop">
-            <span>ทิ้งไอเทม (Drop)</span>
-        </button>
-        <div class="ctx-divider"></div>
-        <button type="button" class="ctx-btn" data-action="favorite">
-            <span id="ctx-fav-label">เพิ่มในรายการโปรด</span>
-        </button>
-        <button type="button" class="ctx-btn" data-action="hotbar">
-            <span>ใส่ช่องลัดว่างถัดไป</span>
-        </button>
-    </div>
-
-    <!-- =========================================================
-         4. QUANTITY CONFIRM MODAL (GIVE / DROP ITEM)
-         ========================================================= -->
-    <div id="qty-backdrop" class="modal-backdrop hidden">
-        <div class="qty-modal" role="dialog" aria-modal="true">
-            <div class="qty-head">
-                <div>
-                    <span id="qty-kicker" class="qty-kicker">TRANSFER ITEM</span>
-                    <h2 id="qty-title">GIVE ITEM</h2>
-                </div>
-                <button type="button" id="btn-qty-x" class="close-btn">&times;</button>
-            </div>
-
-            <div class="qty-body">
-                <div class="qty-preview">
-                    <div id="qty-icon" class="qty-icon"></div>
-                    <div id="qty-name" class="qty-item-name">Cash</div>
-                    <div id="qty-avail" class="qty-item-avail">มีอยู่ 24,000</div>
-                </div>
-
-                <div class="qty-controls">
-                    <div id="qty-target-row" class="qty-target-row">
-                        <label for="qty-target">ผู้รับที่อยู่ใกล้คุณ</label>
-                        <select id="qty-target">
-                            <option value="1438">ID #1438 — Kenji (1.2m)</option>
-                            <option value="1452">ID #1452 — Sora (2.4m)</option>
-                            <option value="1477">ID #1477 — Hana (3.1m)</option>
-                        </select>
-                    </div>
-
-                    <div class="qty-input-box">
-                        <button type="button" id="btn-qty-minus" class="step-btn">−</button>
-                        <input type="number" id="qty-input" min="1" value="1" />
-                        <button type="button" id="btn-qty-plus" class="step-btn">+</button>
-                    </div>
-
-                    <div class="qty-presets">
-                        <button type="button" class="preset-btn" data-preset="min">MIN</button>
-                        <button type="button" class="preset-btn" data-preset="25">25%</button>
-                        <button type="button" class="preset-btn" data-preset="50">50%</button>
-                        <button type="button" class="preset-btn preset-max" data-preset="max">MAX</button>
-                    </div>
-
-                    <div class="qty-actions">
-                        <button type="button" id="btn-qty-cancel" class="action-btn action-cancel">CANCEL</button>
-                        <button type="button" id="btn-qty-confirm" class="action-btn action-confirm">CONFIRM</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
 
     <script src="app.js"></script>
 </body>
