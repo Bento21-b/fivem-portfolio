@@ -278,9 +278,13 @@
                     <span class="insp-chip">${escapeHtml(item.category)}</span>
                     <span class="insp-chip ${item.nfs ? 'nfs' : 'trade'}">${item.nfs ? 'NFS LOCKED' : 'TRADEABLE'}</span>
                 </div>
-                <div class="insp-icon">${ICONS[item.icon] || ICONS.card}</div>
-                <div class="insp-name">${escapeHtml(item.label)}</div>
-                <p class="insp-desc">${escapeHtml(item.desc || '')}</p>
+                <div class="insp-hero-row">
+                    <div class="insp-icon">${ICONS[item.icon] || ICONS.card}</div>
+                    <div class="insp-hero-text">
+                        <div class="insp-name">${escapeHtml(item.label)}</div>
+                        <p class="insp-desc">${escapeHtml(item.desc || '')}</p>
+                    </div>
+                </div>
             </div>
 
             <div class="insp-stats">

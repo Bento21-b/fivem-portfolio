@@ -870,34 +870,23 @@ body.browser-preview::before {
 .inspector-inner {
     flex: 1;
     overflow-y: auto;
-    padding: 14px 15px;
+    padding: 11px 13px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
-}
-
-.inspector-inner::-webkit-scrollbar {
-    width: 4px;
-}
-
-.inspector-inner::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.14);
-    border-radius: 999px;
+    gap: 8px;
 }
 
 .insp-stage {
     position: relative;
-    padding: 14px 12px 12px;
-    border-radius: 11px;
+    padding: 10px 11px;
+    border-radius: 10px;
     background:
-        radial-gradient(circle at 50% 35%, rgba(220, 38, 38, 0.24), transparent 68%),
+        radial-gradient(circle at 18% 50%, rgba(220, 38, 38, 0.24), transparent 64%),
         rgba(10, 10, 15, 0.85);
     border: 1px solid var(--border);
-    text-align: center;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 6px;
+    gap: 7px;
 }
 
 .insp-top-tags {
@@ -905,6 +894,54 @@ body.browser-preview::before {
     display: flex;
     justify-content: space-between;
     align-items: center;
+}
+
+.insp-hero-row {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    text-align: left;
+}
+
+.insp-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.insp-icon svg {
+    width: 38px;
+    height: 38px;
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.6));
+}
+
+.insp-hero-text {
+    min-width: 0;
+}
+
+.insp-name {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.insp-desc {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.38;
+    margin-top: 2px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
 .insp-chip {
@@ -928,33 +965,15 @@ body.browser-preview::before {
     color: #86efac;
 }
 
-.insp-icon svg {
-    width: 58px;
-    height: 58px;
-    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.65));
-}
-
-.insp-name {
-    font-size: 16px;
-    font-weight: 800;
-    color: #fff;
-}
-
-.insp-desc {
-    font-size: 11.5px;
-    color: var(--muted);
-    line-height: 1.45;
-}
-
 .insp-stats {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 7px;
+    gap: 6px;
 }
 
 .stat-box {
-    padding: 7px 9px;
-    border-radius: 8px;
+    padding: 5px 8px;
+    border-radius: 7px;
     background: rgba(255, 255, 255, 0.035);
     border: 1px solid var(--border);
 }
@@ -1071,13 +1090,13 @@ body.browser-preview::before {
 /* Inline Transfer Box (GIVE / DROP — No Popup Needed!) */
 .transfer-box {
     margin-top: auto;
-    padding: 10px;
+    padding: 8px 9px;
     border-radius: 10px;
     background: rgba(8, 8, 12, 0.72);
     border: 1px solid var(--border);
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
 }
 
 .transfer-tabs {
